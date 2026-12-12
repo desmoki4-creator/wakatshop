@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WakatShop - Boutique & Épargne</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#b5451b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="WakatShop">
+  <link rel="apple-touch-icon" href="icon-192.png>
 <style>
 :root{--primary:#8B4513;--primary-dark:#5c2d0c;--bg:#f9f9f9;--text:#333;--white:#fff;--gray:#e0e0e0}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
@@ -67,6 +72,10 @@ details.pay input,details.pay select{width:100%;padding:9px;margin:6px 0;border:
 </style>
 </head>
 <body>
+    <button id="btnInstall" onclick="installerWakat()"
+ style="display:none;width:100%;padding:12px;margin:8px 0;border:0;border-radius:10px;background:#b5451b;color:#fff;font-weight:bold;font-size:16px">
+ 📲 Installer l'application WakatShop
+</button>
 <header>
   <h1>WAKATSHOP</h1>
   <p>Lits personnalisés & Mobilier de qualité - Achetez ou épargnez à votre rythme</p>
@@ -541,5 +550,21 @@ function submitPayment(id) {
   <script src="wakat-compte-1.js"></script>
   <script src="wakat-croissance.js"></script>
   <script src="wakat-patch.js"></script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+let wakatInstall = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); wakatInstall = e;
+  const b = document.getElementById('btnInstall'); if (b) b.style.display = 'block';
+});
+function installerWakat() {
+  if (!wakatInstall) return;
+  wakatInstall.prompt();
+  wakatInstall.userChoice.then(() => { wakatInstall = null;
+    const b = document.getElementById('btnInstall'); if (b) b.style.display = 'none'; });
+}
+</script>
 </body>
   </html>
